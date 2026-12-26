@@ -1,0 +1,4 @@
+pre-commit:
+  commands:
+    go-lint:
+      run: golangci-lint run

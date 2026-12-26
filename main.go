@@ -1,3 +1,4 @@
+// VIP Responder answers ARP requests for configured virtual IP addresses.
 package main
 
 import (
@@ -57,7 +58,7 @@ func main() {
 	if err != nil {
 		log.Fatalf("Could not dial ARP: %v", err)
 	}
-	defer c.Close()
+	defer func() { _ = c.Close() }()
 
 	log.Printf("Starting ARP responder on %s (%s)", iface.Name, iface.HardwareAddr)
 	log.Printf("Monitoring VIPs: %v", rawVips)
@@ -77,17 +78,7 @@ func main() {
 	// ---------------------------------------------------------
 	// 3. 定期的にGARPを送出 (上流ルーターのARPキャッシュ更新)
 	// ---------------------------------------------------------
-	go func() {
-		ticker := time.NewTicker(*garpInterval)
-		defer ticker.Stop()
-		for range ticker.C {
-			for _, vip := range vipList {
-				if err := sendGARP(c, iface, vip); err != nil {
-					log.Printf("Failed to send periodic GARP for %s: %v", vip, err)
-				}
-			}
-		}
-	}()
+	go sendPeriodicGARPs(c, iface, vipList, *garpInterval)
 
 	// ---------------------------------------------------------
 	// 4. シグナルハンドリング
@@ -97,7 +88,7 @@ func main() {
 		signal.Notify(sig, syscall.SIGINT, syscall.SIGTERM)
 		<-sig
 		log.Println("Shutting down...")
-		c.Close()
+		_ = c.Close()
 		os.Exit(0)
 	}()
 
@@ -126,6 +117,18 @@ func main() {
 		err = c.Reply(packet, iface.HardwareAddr, packet.TargetIP)
 		if err != nil {
 			log.Printf("Failed to reply: %v", err)
+		}
+	}
+}
+
+func sendPeriodicGARPs(c *arp.Client, iface *net.Interface, vipList []netip.Addr, interval time.Duration) {
+	ticker := time.NewTicker(interval)
+	defer ticker.Stop()
+	for range ticker.C {
+		for _, vip := range vipList {
+			if err := sendGARP(c, iface, vip); err != nil {
+				log.Printf("Failed to send periodic GARP for %s: %v", vip, err)
+			}
 		}
 	}
 }

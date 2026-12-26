@@ -17,6 +17,7 @@
 # Code coverage profiles and other test artifacts
 *.out
 coverage.*
+coverage/
 *.coverprofile
 profile.cov
 
@@ -28,7 +29,8 @@ go.work
 go.work.sum
 
 # env file
-.env
+.env*
+!.env.example
 
 # Editor/IDE
 .idea/
@@ -39,6 +41,8 @@ vip-responder
 
 # Goreleaser
 /dist
+/build/
+/.cache/
 
 # mac
 .DS_Store

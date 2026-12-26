@@ -1,9 +1,7 @@
 {
   $schema: 'https://docs.renovatebot.com/renovate-schema.json',
   extends: [
-    'config:recommended',
-    'security:minimumReleaseAgeNpm',
-    ':dependencyDashboard',
+    'github>Soli0222/repo-baseline',
   ],
   pinDigests: false,
   timezone: 'Asia/Tokyo',
@@ -19,7 +17,6 @@
   semanticCommits: 'enabled',
   prCreation: 'immediate',
   rebaseWhen: 'auto',
-  dependencyDashboard: true,
   ignoreTests: true,
   vulnerabilityAlerts: {
     enabled: true,

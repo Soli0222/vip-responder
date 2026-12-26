@@ -9,6 +9,20 @@ L2ネットワークにおいて、特定のIPアドレスへのトラフィッ�
 go build -o vip-responder main.go
 ```
 
+## ローカル QA
+
+Linux のリポジトリルートで `go.mod` の Go と golangci-lint v2.16.0 を使います。
+
+```sh
+go mod tidy -diff
+golangci-lint run
+go test -race ./...
+go build -o vip-responder .
+./vip-responder --help
+```
+
+ヘルプが表示されて正常終了します。root 権限も外部認証も不要で、ARP パケットを送信しません。任意で `lefthook install` を実行するとコミット前に lint を実行します。手動では `lefthook run pre-commit --all-files` を使えます。
+
 ## 使い方
 
 Root権限が必要です（Raw Socketを使用するため）。
