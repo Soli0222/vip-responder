@@ -19,4 +19,4 @@ jobs:
     uses: Soli0222/shared-workflows/.github/workflows/goreleaser.yaml@v2.0.0
     with:
       tag: ${{ inputs.tag || github.ref_name }}
-      go-version: '1.27.4'
+      go-version-file: go.mod
