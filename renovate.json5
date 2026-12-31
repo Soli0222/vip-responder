@@ -2,47 +2,6 @@
   $schema: 'https://docs.renovatebot.com/renovate-schema.json',
   extends: [
     'github>Soli0222/repo-baseline',
-  ],
-  rangeStrategy: 'bump',
-  prConcurrentLimit: 20,
-  prHourlyLimit: 10,
-  reviewers: [
-    'Soli0222',
-  ],
-  ignoreTests: true,
-  customManagers: [
-    {
-      customType: 'regex',
-      managerFilePatterns: [
-        '/go\\.mod$/',
-      ],
-      matchStrings: [
-        'go (?<currentValue>\\d+\\.\\d+\\.\\d+)\\n',
-      ],
-      depNameTemplate: 'golang',
-      datasourceTemplate: 'golang-version',
-    },
-  ],
-  packageRules: [
-    {
-      matchDepNames: [
-        'golang',
-      ],
-      groupName: 'golang version',
-      commitMessageTopic: 'Go version',
-    },
-    {
-      matchManagers: [
-        'github-actions',
-      ],
-      commitMessageTopic: 'GitHub Action {{depName}}',
-    },
-    {
-      matchManagers: [
-        'gomod',
-      ],
-      commitMessageTopic: 'Go {{depName}}',
-      semanticCommitType: 'fix',
-    },
+    'github>Soli0222/repo-baseline:go-toolchain',
   ],
 }
