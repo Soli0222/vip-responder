@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.3](https://github.com/Soli0222/vip-responder/compare/v1.0.2...v1.0.3) (2027-01-02)
+
+
+### バグ修正・依存関係の更新
+
+* **ci:** read the release Go version from go.mod ([#89](https://github.com/Soli0222/vip-responder/issues/89)) ([6fbcc03](https://github.com/Soli0222/vip-responder/commit/6fbcc032c70b800b1b09776e324138b29a77c8e8))
+
 ## [1.0.2](https://github.com/Soli0222/vip-responder/compare/v1.0.1...v1.0.2) (2026-10-16)
 
 
